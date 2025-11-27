@@ -1,0 +1,209 @@
+:root{
+  --bg-color: #050509; /* very dark */
+  --panel-color: #071028; /* deep black-blue */
+  /* new team theme: purple -> blue -> black (gradient) */
+  --accent-start: #7c3aed; /* purple */
+  --accent-end:   #0ea5e9; /* azure blue */
+  --accent: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  --muted: #9aa6b2;
+  --btn-primary-bg: #0ea5e9; /* Match Filter Date */
+  --btn-primary-hover: #0c8cd9;
+  --btn-primary-active: #0a7bc9;
+}
+body.tracker { background: linear-gradient(180deg, #06070a 0%, #071026 100%); color: #e6eef6; }
+.tracker .card { background: linear-gradient(180deg, var(--panel-color) -10%, rgba(10,20,35,0.9)); border: none; box-shadow: 0 6px 30px rgba(3,6,20,0.6); }
+.tracker .navbar { background: transparent; }
+.tracker .navbar-brand { font-weight:700; background: linear-gradient(90deg, var(--accent-start), var(--accent-end)); -webkit-background-clip: text; background-clip:text; color: transparent; }
+.tracker .accent { color: var(--accent); }
+.tracker .btn-accent { background: var(--accent); color: #fff; border: none; }
+.tracker .btn-accent:hover { filter: brightness(1.06); }
+.tracker .btn-accent:active, .tracker .btn-accent:focus { box-shadow: 0 0 0 0.2rem rgba(14,165,233,0.3); }
+
+/* Update button styles to match new accent */
+.tracker .btn-success {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: #fff;
+}
+.tracker .btn-success:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: #fff;
+}
+.tracker .btn-success:active, .tracker .btn-success:focus {
+  background-color: var(--btn-primary-active);
+  border-color: var(--btn-primary-active);
+  box-shadow: 0 0 0 0.2rem rgba(14,165,233,0.3);
+}
+
+.tracker .btn-danger {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: #fff;
+}
+.tracker .btn-danger:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: #fff;
+}
+.tracker .btn-danger:active, .tracker .btn-danger:focus {
+  background-color: var(--btn-primary-active);
+  border-color: var(--btn-primary-active);
+  box-shadow: 0 0 0 0.2rem rgba(14,165,233,0.3);
+}
+
+.tracker .btn-warning {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: #fff;
+}
+.tracker .btn-warning:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: #fff;
+}
+.tracker .btn-warning:active, .tracker .btn-warning:focus {
+  background-color: var(--btn-primary-active);
+  border-color: var(--btn-primary-active);
+  box-shadow: 0 0 0 0.2rem rgba(14,165,233,0.3);
+}
+
+.tracker .stat { font-size: 1.25rem; font-weight: 600; color: var(--accent-end); }
+.tracker .muted { color: var(--muted); }
+.tracker table thead th { border-bottom: 1px solid rgba(255,255,255,0.06); color: #cfefff; }
+.tracker .empty { color: rgba(255,255,255,0.2); }
+.tracker .chip { background: rgba(255,255,255,0.03); padding: 0.25rem 0.5rem; border-radius: 999px; color: var(--accent-end); }
+.tracker .controls { gap: 8px; }
+.tracker .controls .btn,
+.tracker .controls .btn-group,
+.tracker .controls > * {
+  min-width: 0;
+  flex: 1 1 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.tracker .controls .btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.tracker .controls .btn {
+  white-space: nowrap;
+  min-width: 90px;
+}
+@media (max-width: 992px) {
+  .tracker .table-responsive { font-size: 0.95rem; }
+  .tracker .timer-value { font-size: 1.5rem; }
+  .tracker .controls { width: 100%; display:flex; flex-direction:column; }
+  .tracker .controls .btn-group { width:100%; display:flex; }
+  .tracker .controls .btn-group > button { flex:1; }
+}
+@media (max-width: 768px) {
+  .tracker .controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tracker .controls .btn,
+  .tracker .controls .btn-group,
+  .tracker .controls > * {
+    width: 100%;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 576px) {
+  .tracker .chip { font-size: 0.8rem; }
+  .tracker .stat { font-size: 1rem; }
+  .tracker .card { padding: 1rem; }
+  .tracker .icon-btn { padding: 0.6rem; }
+}
+
+/* improved touch targets */
+.tracker .btn, .tracker .btn-sm { padding: 0.6rem 0.75rem; }
+
+.tooltip-inner { background: linear-gradient(90deg, var(--accent-start), var(--accent-end)); }
+.fab {
+  position: fixed; bottom: 18px; right: 18px; z-index: 1100; display: none;
+  border-radius: 50%; width: 56px; height: 56px; align-items:center; justify-content:center; display:flex; box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+}
+@media (max-width: 576px){ .fab{ display:flex } }
+.fab .btn { border-radius: 50%; width: 48px; height:48px; padding:0; }
+.tooltip.bs-tooltip-top .arrow::before, .tooltip.bs-tooltip-bottom .arrow::before { border-top-color: var(--accent-end); }
+
+.timer-value { font-size: 1.9rem; font-weight: 700; color: #ffffff; }
+
+/* make .card header stand out on small screens */
+.card h4, .card h5 { color: #e9f0ff; }
+
+.form-control:focus { border-color: rgba(14,165,233,0.6); box-shadow: 0 0 0 0.12rem rgba(14,165,233,0.14); }
+
+.icon-btn { background: transparent; border: 1px solid rgba(255,255,255,0.04); color: var(--accent); padding: 0.5rem; border-radius: 10px; }
+/* Make a more mobile friendly table: display rows as stacked blocks on small screens */
+@media (max-width: 768px) {
+  .tracker table thead { display: none; }
+  .tracker table tbody tr { display: block; margin-bottom: 12px; background: rgba(255,255,255,0.01); padding: 10px; border-radius: 8px; }
+  .tracker table tbody tr td { display: block; text-align: left !important; padding: 6px 0 !important; }
+  .tracker table tbody tr td.text-end { text-align: right !important; }
+  .tracker .controls {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tracker .controls .btn-group {
+    flex-wrap: wrap;
+  }
+}
+
+/* Update button styles */
+.tracker .btn-success {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+}
+.tracker .btn-success:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+}
+.tracker .btn-success:active {
+  background-color: var(--btn-primary-active);
+  border-color: var(--btn-primary-active);
+}
+
+.tracker .btn-danger {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+}
+.tracker .btn-danger:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+}
+.tracker .btn-danger:active {
+  background-color: var(--btn-primary-active);
+  border-color: var(--btn-primary-active);
+}
+
+.tracker .btn-warning {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+}
+.tracker .btn-warning:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+}
+.tracker .btn-warning:active {
+  background-color: var(--btn-primary-active);
+  border-color: var(--btn-primary-active);
+}
+
+/* Ensure buttons do not overflow their containers */
+.tracker .btn {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Adjust button group layout for better wrapping */
+.tracker .btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

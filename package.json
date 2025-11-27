@@ -1,0 +1,19 @@
+{
+	"name": "particle-morph-demo",
+	"version": "1.0.0",
+	"private": true,
+	"scripts": {
+		"start": "node server.js",
+		"serve": "node server.js",
+		"dev": "node server.js"
+	},
+	"devDependencies": {
+		"http-server": "^14.1.1"
+	},
+	"dependencies": {
+		"better-sqlite3": "^12.4.6",
+		"body-parser": "^2.2.1",
+		"cors": "^2.8.5",
+		"express": "^5.1.0"
+	}
+}

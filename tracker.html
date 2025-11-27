@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clock In-Clock Out — Purple • Blue • Black</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="tracker.css" rel="stylesheet" />
+  <!-- Leaflet for map integration -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    /* small helpers */
+    .muted { color: rgba(255,255,255,0.6); }
+    .btn-transparent { background: transparent; border: none; }
+  </style>
+</head>
+<body class="tracker min-vh-100 d-flex flex-column">
+  <nav class="navbar py-3">
+    <div class="container">
+      <span class="navbar-brand text-white d-flex align-items-center gap-2 brand-gradient">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#041024"/><path d="M6 12h12M12 6v12" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="fw-bold">Clock In-Clock Out</div>
+          <small class="muted">Simple start/stop time tracking</small>
+        </div>
+      </span>
+      <div class="ms-auto d-flex gap-2 align-items-center" role="navigation" aria-label="Main navigation">
+        <div class="muted me-2 small">Theme: <span class="chip">Purple / Blue / Black</span></div>
+        <a class="btn btn-sm btn-outline-light" href="index.html" title="Open Demo" data-bs-toggle="tooltip">Demo</a>
+      </div>
+    </div>
+                      <!-- Manage Places Modal -->
+                      <div class="modal fade" id="placesModal" tabindex="-1" aria-labelledby="placesModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                          <div class="modal-content bg-dark text-white">
+                            <div class="modal-header border-0">
+                              <h5 class="modal-title" id="placesModalLabel">Manage Places</h5>
+                              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                              <div class="row">
+                                <div class="col-md-6">
+                                  <div id="placesList" class="list-group mb-3"></div>
+                                  <div class="d-flex gap-2 align-items-center">
+                                    <input id="newPlaceName" class="form-control form-control-sm" placeholder="Place name" />
+                                    <button id="btnAddPlace" class="btn btn-sm btn-accent">Add</button>
+                                    <button id="btnUseMyLocation" class="btn btn-sm btn-outline-light ms-2" title="Use my current location">Use my location</button>
+                                  </div>
+                                </div>
+                                <div class="col-md-6">
+                                  <div id="placesMap" style="height:240px;border-radius:8px;overflow:hidden;" ></div>
+                                  <div class="muted small mt-2">Click on map to set coordinates for the new place, then add it.</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="modal-footer border-0">
+                              <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+  </nav>
+
+  <main class="container mt-4 mb-5" role="main" aria-label="Time tracker main">
+    <div class="card p-3 mb-4">
+      <h5 class="mb-2">How to use</h5>
+      <ol class="small muted mb-0" style="line-height:1.6">
+        <li>เลือกสถานที่ทำงานจากเมนู <strong>Place</strong> (หรือเพิ่มสถานที่ใหม่ใน <em>Manage Places</em>).</li>
+        <li>พิมพ์หมายเหตุสั้น ๆ ในช่องด้านล่าง แล้วกด <strong>Start</strong> เพื่อเริ่มบันทึกเวลา.</li>
+        <li>เมื่อเลิกทำงานให้กด <strong>Stop</strong> เพื่อบันทึกช่วงเวลา; สามารถแก้ไขหรือเพิ่มรายการด้วยปุ่ม <strong>Add Entry</strong>.</li>
+        <li>ใช้ปุ่ม <strong>Export</strong> เพื่อดาวน์โหลดไฟล์ CSV/JSON และ <strong>Import</strong> เพื่อเรียกคืนข้อมูลจากไฟล์.</li>
+        <li>ในหน้าจัดการสถานที่ ให้กด <em>Use my location</em> เพื่อปักหมุดตำแหน่งปัจจุบัน แล้วกด <em>Add</em> เพื่อบันทึกเป็นสถานที่ทำงาน.</li>
+      </ol>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card p-4">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h4 class="mb-0">Timer</h4>
+              <small class="muted">Start/stop your work session</small>
+            </div>
+            <div class="text-end">
+              <div class="stat">🔵 <span id="totalToday">00:00:00</span></div>
+              <div class="muted small">Total today</div>
+              <div class="mt-2 stat">⚫ <span id="totalAll">00:00:00</span></div>
+              <div class="muted small">Total all</div>
+              <div class="mt-2 muted small">Open sessions: <span class="chip" id="openCount">0</span></div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="d-flex align-items-center justify-content-between gap-3">
+              <div>
+                <div class="timer-value" id="timerValue">00:00:00</div>
+                <div class="muted small" id="timerPlace">—</div>
+                <div class="muted small">Current session duration</div>
+              </div>
+              <div class="d-flex flex-column align-items-end controls">
+                <input id="noteInput" class="form-control form-control-sm mb-2" placeholder="Optional note (e.g. task or project)" aria-label="Note input" />
+                <div class="d-flex gap-2 mt-2">
+                  <select id="placeSelect" class="form-select form-select-sm" aria-label="Select place" title="Select place" data-bs-toggle="tooltip" role="combobox">
+                    <option value="">No place</option>
+                  </select>
+                  <button id="btnManagePlaces" class="btn btn-sm btn-outline-light" title="Manage workplace locations" data-bs-toggle="tooltip" aria-label="Manage places">Manage Places</button>
+                </div>
+                <div class="d-flex flex-wrap gap-2 w-100 align-items-center justify-content-start">
+                    <button id="btnStart" class="btn btn-accent flex-fill" aria-pressed="false" title="Start session" data-bs-toggle="tooltip">Start</button>
+                    <button id="btnStop" class="btn btn-accent flex-fill" disabled title="Stop session" data-bs-toggle="tooltip">Stop</button>
+                    <button id="btnAddEntry" class="btn btn-accent flex-fill" title="Add entry manually" data-bs-toggle="tooltip" aria-label="Add entry">Add Entry</button>
+                    <div class="btn-group flex-fill flex-wrap">
+                      <button id="btnExportAll" class="btn btn-outline-light" title="Export all logs" data-bs-toggle="tooltip" aria-label="Export all">Export All</button>
+                      <button id="btnExportFiltered" class="btn btn-outline-light" title="Export filtered logs" data-bs-toggle="tooltip" aria-label="Export filtered">Export Filtered</button>
+                      <button id="btnExportRunning" class="btn btn-outline-light" title="Export open sessions" data-bs-toggle="tooltip" aria-label="Export running">Export Running</button>
+                    </div>
+                    <div class="d-flex gap-1 align-items-center ms-2 flex-fill flex-wrap">
+                      <input id="importFile" type="file" accept="application/json,text/csv" class="form-control form-control-sm" title="Import JSON or CSV file" />
+                      <button id="btnImport" class="btn btn-sm btn-outline-light" title="Import file">Import</button>
+                    </div>
+                </div>
+                      <!-- Add/Edit Entry Modal -->
+                      <div class="modal fade" id="entryModal" tabindex="-1" aria-labelledby="entryModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                          <div class="modal-content bg-dark text-white">
+                            <div class="modal-header border-0">
+                              <h5 class="modal-title" id="entryModalLabel">Add / Edit Entry</h5>
+                              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                              <div class="mb-2">
+                                <label class="form-label small">Start (local)</label>
+                                <input id="entryStart" class="form-control" type="datetime-local">
+                              </div>
+                              <div class="mb-2">
+                                <label class="form-label small">End (local)</label>
+                                <input id="entryEnd" class="form-control" type="datetime-local">
+                                <div class="form-text small muted">Leave blank to keep entry open.</div>
+                              </div>
+                              <div class="mb-2">
+                                <label class="form-label small">Note</label>
+                                <input id="entryNote" class="form-control" type="text" />
+                              </div>
+                              <div class="mb-2">
+                                <label class="form-label small">Place</label>
+                                <select id="entryPlaceSelect" class="form-select"><option value="">No place</option></select>
+                                <div class="form-text small muted">Optional: link this entry to a workplace location</div>
+                              </div>
+                            </div>
+                            <div class="modal-footer border-0">
+                              <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+                              <button id="entrySaveBtn" type="button" class="btn btn-accent">Save</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+              </div>
+            </div>
+          </div>
+
+              <div class="mt-4 border-top pt-3 small muted">
+            Pro tip: Use short notes to make it easier to export and review your time logs.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card p-3">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+              <h5 class="mb-0">Entries</h5>
+              <small class="muted">Start and stop history</small>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <input id="filterDate" type="date" class="form-control form-control-sm" aria-label="Filter date" title="Filter date" data-bs-toggle="tooltip" />
+              <button id="btnClear" class="btn btn-sm btn-outline-light" title="Clear all logs" data-bs-toggle="tooltip" aria-label="Clear all logs">Clear</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle text-white mb-0">
+              <thead>
+                <tr>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th>Duration</th>
+                  <th>Note</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="entriesBody">
+                <!-- rows inserted here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center small muted py-3">
+    Built with ❤️ • Purple / Blue / Black professional theme • Local-only storage
+  </footer>
+
+  <script src="places.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="tracker.js"></script>
+  <div id="fabToggle" class="fab"><button aria-hidden="false" id="fabBtn" class="btn btn-accent" aria-label="Toggle Start Stop">⏱</button></div>
+</body>
+</html>

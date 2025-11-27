@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clock In-Clock Out — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="tracker.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>.chart-wrap { height: 320px; } #homeMap { height: 300px; border-radius: 8px; overflow:hidden; }</style>
+</head>
+<body class="tracker min-vh-100 d-flex flex-column">
+  <nav class="navbar py-3">
+    <div class="container">
+      <span class="navbar-brand text-white d-flex align-items-center gap-2 brand-gradient">Clock In-Clock Out — Home</span>
+      <div class="ms-auto d-flex gap-2 align-items-center">
+        <div class="muted me-2 small">Theme: <span class="chip">Purple / Blue / Black</span></div>
+        <a class="btn btn-sm btn-outline-light me-2" href="index.html">Demo</a>
+        <a class="btn btn-sm btn-outline-light me-2" href="tracker.html">Tracker</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4 mb-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card p-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div><h5>Work Hours — Last 14 Days</h5><small class="muted">Shows hours per day across the last 14 days</small></div>
+            <div class="text-end"><div class="stat" id="summaryTotal">00:00:00</div><div class="muted small">Total (visible)</div></div>
+          </div>
+          <div class="chart-wrap mb-2"><canvas id="chartCanvas"></canvas></div>
+          <div class="d-flex gap-2"><button id="btnResetFilter" class="btn btn-sm btn-outline-light" data-bs-toggle="tooltip" title="Reset filters">Reset Filter</button><button id="btnFilterThisWeek" class="btn btn-sm btn-outline-light" data-bs-toggle="tooltip" title="Filter current week">This Week</button></div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card p-3">
+          <h5>Places</h5>
+          <div id="homeMap"></div>
+          <div class="mt-2 muted small">Click a marker to filter the chart to that place.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="text-center small muted py-3">Built with ❤️ — Purple / Blue / Black theme</footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="places.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
